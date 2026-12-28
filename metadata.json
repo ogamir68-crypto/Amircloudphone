@@ -1,0 +1,6 @@
+{
+  "name": "Amir Cloud Phone",
+  "description": "Access and control a real free virtual cloud Android phone powered by Redroid and WebRTC/ws-scrcpy backends with secure session handling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "amir-cloud-phone-backend",
+  "version": "1.0.0",
+  "description": "Authenticated control API gateway for a real Redroid + ws-scrcpy Android cloud phone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hash-password": "node hash-password.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

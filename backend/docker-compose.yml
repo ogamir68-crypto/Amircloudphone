@@ -1,0 +1,50 @@
+services:
+  redroid:
+    image: ${REDROID_IMAGE:-redroid/redroid:12.0.0-latest}
+    container_name: amir-redroid
+    privileged: true
+    ports:
+      - "127.0.0.1:5555:5555"
+    volumes:
+      - redroid-data:/data
+    command:
+      - androidboot.redroid_width=720
+      - androidboot.redroid_height=1280
+      - androidboot.redroid_dpi=320
+      - androidboot.redroid_fps=30
+      - androidboot.redroid_gpu_mode=guest
+    restart: unless-stopped
+
+  ws-scrcpy:
+    image: ghcr.io/netris/ws-scrcpy:latest
+    container_name: amir-ws-scrcpy
+    depends_on:
+      - redroid
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - ADB_HOST=redroid
+      - ADB_PORT=5555
+    restart: unless-stopped
+
+  gateway:
+    build: .
+    container_name: amir-gateway
+    depends_on:
+      - redroid
+      - ws-scrcpy
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      - PORT=8787
+      - REDROID_CONTAINER=amir-redroid
+      - ADB_TARGET=redroid:5555
+      - PUBLIC_STREAM_URL=${PUBLIC_STREAM_URL:-}
+      - AMIR_ADMIN_PASSWORD_HASH=${AMIR_ADMIN_PASSWORD_HASH}
+      - AMIR_SESSION_SECRET=${AMIR_SESSION_SECRET}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  redroid-data:
